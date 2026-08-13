@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Canteen</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Smart Canteen</h1>
+            <p>Stock-aware food ordering system</p>
+        </header>
+
+        <main>
+
+            <h2>Today's Menu</h2>
+
+            <div class="product-list">
+
+                {% for product in products %}
+
+                <div class="product-card"
+                     data-product-id="{{ product['id'] }}"
+                     data-stock="{{ product['stock'] }}">
+
+                    <div>
+                        <h3>{{ product["name"] }}</h3>
+
+                        <p class="price">
+                            ₹{{ "%.2f"|format(product["price"]) }}
+                        </p>
+
+                        <p class="stock">
+                            Available: {{ product["stock"] }}
+                        </p>
+                    </div>
+
+                    <div class="quantity-control">
+
+                        <button
+                            type="button"
+                            class="decrease-btn">
+                            −
+                        </button>
+
+                        <span class="quantity">0</span>
+
+                        <button
+                            type="button"
+                            class="increase-btn">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button
+                type="button"
+                class="order-button"
+                id="place-order-btn">
+                Place Order
+            </button>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
