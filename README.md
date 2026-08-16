@@ -2,12 +2,9 @@
 
 ### Stock-Aware Food Ordering System
 
-Smart Canteen is a Flask + SQLite web application designed for
-stock-aware food ordering in a canteen environment.
+Smart Canteen is a Flask + SQLite web application designed for stock-aware food ordering in a canteen environment.
 
-The system allows customers to view available products, select
-quantities, and place orders while automatically validating stock,
-quantity limits, and order data.
+The system allows customers to view available products, select quantities, and place orders while automatically validating stock, quantity limits, and order data.
 
 ---
 
